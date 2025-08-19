@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: main-api
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 500ms
+          multiplier: 2.0
+          max-interval: 5s
+
+server:
+  port: 8080
+
+app:
+  mq:
+    exchange: chat.direct
+    queue:
+      send: chat.message.send.q
+      delivered: chat.message.delivered.q
+      failed: chat.message.failed.q
+    routing:
+      send: chat.message.send
+      delivered: chat.message.delivered
+
